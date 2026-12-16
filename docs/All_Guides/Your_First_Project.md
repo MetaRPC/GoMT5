@@ -7,7 +7,7 @@
 ## Step 0: Obtain Your API Key
 
 To connect to MetaRPC endpoints (`mt5.mrpc.pro:443`), obtain your API key:
-1. Register for free at [https://mrpc.pro/signup](https://mrpc.pro/signup).
+1. Register for free at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_docs_signup&utm_content=gomt5_en).
 2. Generate your API token in your dashboard at [https://mrpc.pro/my](https://mrpc.pro/my).
 3. Set your token in your environment or connection config.
 
