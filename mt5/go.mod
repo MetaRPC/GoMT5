@@ -3,7 +3,7 @@ module github.com/MetaRPC/GoMT5/mt5
 go 1.23.6
 
 require (
-	github.com/MetaRPC/GoMT5/package v0.0.0-00010101000000-000000000000
+	github.com/MetaRPC/GoMT5/package v0.0.0-20261216020116-d512dc66e6ee
 	github.com/google/uuid v1.6.0
 	google.golang.org/grpc v1.74.2
 	google.golang.org/protobuf v1.36.7

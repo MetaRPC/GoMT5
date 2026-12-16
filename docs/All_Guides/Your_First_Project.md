@@ -23,15 +23,21 @@ cd my_gomt5_bot
 go mod init my_gomt5_bot
 ```
 
-Install the package:
+Install the account client and its generated message types.
 
 ```bash
-go get github.com/MetaRPC/GoMT5/package
+go get github.com/MetaRPC/GoMT5/mt5@latest
 ```
 
 ---
 
-## Step 2: Write Your Trading Code
+### Check the reply before connecting
+
+The [offline example](https://github.com/MetaRPC/GoMT5/blob/main/mt5/example_orders_test.go) shows how two positions can coexist with zero pending orders. [Compare MT4 and MT5 response fields in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration).
+
+## Step 2: Read a demo account summary
+
+Opening a hosted terminal can incur fees. This example reads the account and attempts to disconnect on return. It does not submit orders.
 
 Create `main.go`:
 
@@ -40,48 +46,59 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"os"
 	"strconv"
 	"time"
 
-	pb "github.com/MetaRPC/GoMT5/package"
 	mt5 "github.com/MetaRPC/GoMT5/mt5"
+	pb "github.com/MetaRPC/GoMT5/package"
 	"github.com/google/uuid"
 )
 
 func main() {
-	login, _ := strconv.ParseUint(os.Getenv("MT5_LOGIN"), 10, 64)
-	password := os.Getenv("MT5_PASSWORD")
-	server := os.Getenv("MT5_SERVER") // the broker server name as shown in MetaTrader, e.g. "MetaQuotes-Demo"
-	grpcServer := os.Getenv("MRPC_GRPC_HOST")
-	if grpcServer == "" {
-		grpcServer = "mt5.mrpc.pro:443"
-	}
-
-	// The API key is read from the MRPC_API_KEY environment variable; ConnectEx sets the terminal id.
-	account, err := mt5.NewMT5Account(login, password, "mt5.mrpc.pro:443", uuid.Nil)
-	if err != nil {
+	if err := readSummary(); err != nil {
 		log.Fatal(err)
 	}
-	defer account.DisconnectAndClose()
+}
 
+func readSummary() (result error) {
+	login, err := strconv.ParseUint(os.Getenv("MT5_LOGIN"), 10, 64)
+	if err != nil || login == 0 {
+		return fmt.Errorf("set MT5_LOGIN to the demo account number")
+	}
+	password, server := os.Getenv("MT5_PASSWORD"), os.Getenv("MT5_SERVER")
+	if password == "" || server == "" || os.Getenv("MRPC_API_KEY") == "" {
+		return fmt.Errorf("set MT5_PASSWORD, MT5_SERVER and MRPC_API_KEY")
+	}
+	account, err := mt5.NewMT5Account(login, password, "mt5.mrpc.pro:443", uuid.Nil)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if closeErr := account.DisconnectAndClose(); closeErr != nil {
+			result = errors.Join(result, fmt.Errorf("check the terminal in your panel: %w", closeErr))
+		}
+	}()
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 	defer cancel()
-
 	timeout := uint32(120)
 	if _, err := account.ConnectEx(ctx, &pb.ConnectExRequest{
 		User: login, Password: password, MtClusterName: server, TimeoutSeconds: &timeout,
 	}); err != nil {
-		log.Fatal(err)
+		return err
 	}
-
 	summary, err := account.AccountSummary(ctx, &pb.AccountSummaryRequest{})
 	if err != nil {
-		log.Fatal(err)
+		return err
+	}
+	if summary == nil {
+		return fmt.Errorf("missing account summary")
 	}
 	fmt.Printf("Balance: %.2f, Equity: %.2f %s\n", summary.AccountBalance, summary.AccountEquity, summary.AccountCurrency)
+	return nil
 }
 ```
 
@@ -92,11 +109,11 @@ with your API key on every call.
 
 ## Step 3: Run the Program
 
+Load `MRPC_API_KEY`, `MT5_LOGIN`, `MT5_PASSWORD` and `MT5_SERVER` into the environment from a secure source. Use the broker server name shown in the demo terminal. Do not commit credentials.
+
 ```bash
-export MRPC_API_KEY=your-api-key
-export MT5_LOGIN=12345678
-export MT5_PASSWORD=your-password
-export MT5_SERVER=MetaQuotes-Demo
+go mod tidy
+go build .
 go run .
 ```
 

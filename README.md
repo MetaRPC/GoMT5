@@ -22,9 +22,24 @@
 
 ## 📦 Installation
 
+From a project with a `go.mod` file, install the account client. The generated protobuf types come with it as a dependency.
+
 ```bash
-go get github.com/MetaRPC/GoMT5/package
+go get github.com/MetaRPC/GoMT5/mt5@latest
 ```
+
+If you only need the generated message types, use `go get github.com/MetaRPC/GoMT5/package@latest` instead.
+
+### Check the response shape without a broker login
+
+[Inspect the runnable Go example](mt5/example_orders_test.go) or run this from a checkout of this repository.
+
+```bash
+cd mt5
+go test -run '^ExampleMT5Account_OpenedOrders$' .
+```
+
+The sample has zero pending orders and two open positions. Reading only `GetOpenedOrders()` would miss both positions. [Compare six MT4 and MT5 REST responses in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration). The example uses synthetic data and never connects to a terminal.
 
 ---
 
