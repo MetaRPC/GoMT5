@@ -7,7 +7,7 @@
 
 📄 **Full Documentation**: [https://metarpc.github.io/GoMT5/](https://metarpc.github.io/GoMT5/)
 
-**Test a connected demo terminal.** [Read the account summary with Go over REST](https://mrpc.pro/sdks/go?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt5_en&platform=mt5#request). Select **MT5** and use your existing terminal ID and API key on the server. [Compare broker server latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt5_en) from Germany and Singapore.
+**Test a connected demo terminal.** [Read the account summary with Go over REST](https://mrpc.pro/sdks/go?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt5_en&platform=mt5#request). [Preview the Go REST request](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22mt5--go%22) without credentials, or run it on your server with your API key and MT5 terminal ID. [Compare broker server latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt5_en) from Germany and Singapore.
 
 [Check five sample quotes in Go](https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiZ28iLCJzb3VyY2UiOiIvLyBNZXRhUlBDIHwgU3ludGhldGljIHF1b3RlcyBpbiBpbnRlZ2VyIHBvaW50cywgdGltZXMgaW4gbXMuIE5vIGFjY291bnQgbmVlZGVkLlxucGFja2FnZSBtYWluXG5cbmltcG9ydCBcImZtdFwiXG5cbmZ1bmMgY2hlY2soYmlkLCBhc2sgaW50LCBhZ2VNcyBpbnQ2NCkgc3RyaW5nIHtcblx0c3dpdGNoIHtcblx0Y2FzZSBhZ2VNcyA8IDA6XG5cdFx0cmV0dXJuIFwiZnV0dXJlXCJcblx0Y2FzZSBhZ2VNcyA+IDIwMDA6XG5cdFx0cmV0dXJuIFwic3RhbGVcIlxuXHRjYXNlIGFzayA8IGJpZDpcblx0XHRyZXR1cm4gXCJjcm9zc2VkXCJcblx0fVxuXHRyZXR1cm4gZm10LlNwcmludGYoXCJzcHJlYWQ9JWRcIiwgYXNrLWJpZClcbn1cblxuZnVuYyBtYWluKCkge1xuXHRmb3IgXywgcSA6PSByYW5nZSBbXVszXWludHtcblx0XHR7MTA4NDIwLCAxMDg0MzIsIDk4MDB9LCB7MTA4NDIwLCAxMDg0MzIsIDc5OTl9LFxuXHRcdHsxMDg0MzIsIDEwODQyMCwgOTkwMH0sIHsxMDg0MjAsIDEwODQzMiwgMTAwMDF9LFxuXHRcdHsxMDg0MjAsIDEwODQyMCwgODAwMH0sXG5cdH0ge1xuXHRcdGZtdC5QcmludGxuKGNoZWNrKHFbMF0sIHFbMV0sIDEwMDAwLWludDY0KHFbMl0pKSlcblx0fVxufVxuIiwiZXhlY3V0b3JzIjpbeyJjb21waWxlciI6eyJpZCI6ImdsMTI1NyIsImxpYnMiOltdLCJvcHRpb25zIjoiIn0sInN0ZGluIjoiIiwiYXJndW1lbnRzIjoiIn1dfV19) in Compiler Explorer. See how a stale MT5 tick differs from a crossed quote. Use synthetic data only. [Local code and 16 language guides](https://github.com/MetaRPC/MetaRPC/tree/main/quote-check).
 
@@ -69,7 +69,7 @@ go run main.go lowlevel01                      # Windows PowerShell: $env:MRPC_A
 
 Connecting to MetaRPC production endpoints (`mt5.mrpc.pro:443`) requires an API key:
 
-1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup).
+1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_signup&utm_content=gomt5_en).
 2. **Generate API Key**: In your MetaRPC Portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my), go to **API Keys** to generate and copy your personal API token.
 3. **Configure Connection**: Pass your API key / token along with the server address (`mt5.mrpc.pro:443`) in your connection settings.
 
@@ -107,4 +107,4 @@ Explore comprehensive documentation at [https://metarpc.github.io/GoMT5/](https:
 ## 📄 License
 
 This SDK is open-sourced under the [MIT License](LICENSE).  
-Cloud infrastructure and API services are operated by [MetaRPC](https://mrpc.pro).
+Cloud infrastructure and API services are operated by [MetaRPC](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_home&utm_content=gomt5_en).
